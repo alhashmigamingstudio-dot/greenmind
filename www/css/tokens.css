@@ -1,0 +1,11 @@
+:root{
+  --forest:#14452f; --emerald:#0f9d68; --leaf:#d7efdc; --white:#f7faf7; --deep:#0b241a;
+  --bg:var(--white); --surface:#fff; --text:var(--deep); --muted:#496357; --accent:#0b7a50; --line:#d3e3d8;
+  --s1:.5rem; --s2:1rem; --s3:1.5rem; --radius:1.25rem;
+  --body:system-ui,Roboto,sans-serif; --display:Georgia,'Noto Serif',serif;
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:var(--deep); --surface:#123326; --text:#eef7f0; --muted:#a9c5b5; --accent:#4fd6a0; --line:#24503d;
+  color-scheme:dark;
+}
