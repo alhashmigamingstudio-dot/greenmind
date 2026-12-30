@@ -19,7 +19,7 @@ export function assistant(view) {
     <p id="status" role="status"></p><button id="clear" type="button">Clear chat</button>`;
   const $ = s => view.querySelector(s);
   const add = m => {
-    const p = Object.assign(document.createElement('p'), { className: 'msg ' + m.role, textContent: m.content });
+    const p = Object.assign(document.createElement('p'), { className: 'msg ' + m.role, textContent: m.content.replace(/\*\*/g, '') });
     $('#log').append(p); p.scrollIntoView({ block: 'nearest' });
     if (m.role !== 'assistant') return;
     const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn', textContent: 'Save' });
