@@ -23,7 +23,7 @@ export function games(view) {
 function play(host, hud, game) {
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   r.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-  const w = host.clientWidth, h = host.clientHeight;
+  host.style.display = 'block'; const w = host.clientWidth, h = host.clientHeight;
   r.setSize(w, h); host.append(r.domElement);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, w / h, .1, 50);
   cam.position.z = 10;
