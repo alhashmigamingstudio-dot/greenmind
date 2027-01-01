@@ -1,5 +1,6 @@
 import { store, signIn, signOut, deleteAccount } from './store.js';
 import { stats } from './learn.js';
+import { weather } from './weather.js';
 
 const tips = [
   'Switch off devices at the socket to cut standby power.',
@@ -16,12 +17,15 @@ export function home(view) {
   view.innerHTML = `
     <h2 id="hello"></h2>
     <div id="globe" role="img" aria-label="Rotating 3D planet with trees. Drag to turn it."></div>
+    <section class="panel" id="weather"></section>
+    <a class="panel wide play" href="#games"><h3>🎮 Eco games</h3><p>Two 3D games: catch recyclables and clear smog</p></a>
     <section class="panel"><h3>Today's green tip</h3><p>${tips[day % tips.length]}</p></section>
     <div class="cards">
       <a class="panel wide" href="#tools"><h3>Green tools</h3><p>Carbon, waste and energy</p></a>
       <a class="panel" href="#assistant"><h3>Assistant</h3><p>Ask green questions</p></a>
       <a class="panel" href="#learn"><h3>Learn</h3><p>Courses and challenges</p></a>
     </div>`;
+  weather(view.querySelector('#weather'));
   const name = store.get('name');
   view.querySelector('#hello').textContent = name ? `Hello, ${name}` : 'Hello, green starter';
   const host = view.querySelector('#globe');
