@@ -17,6 +17,7 @@ export function home(view) {
   view.innerHTML = `
     <h2 id="hello"></h2>
     <div id="globe" role="img" aria-label="Rotating 3D planet with trees. Drag to turn it."></div>
+    <a class="panel wide play" href="#more"><h3>✨ More</h3><p>Streak, jungle, scanner, voice, AI quiz, air, report, bill, ranks</p></a>
     <section class="panel" id="weather"></section>
     <a class="panel wide play" href="#games"><h3>🎮 Eco games</h3><p>Two 3D games: catch recyclables and clear smog</p></a>
     <section class="panel"><h3>Today's green tip</h3><p>${tips[day % tips.length]}</p></section>

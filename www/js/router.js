@@ -5,6 +5,8 @@ import { assistant } from './assistant.js';
 
 import { learn } from './learn.js';
 
+import { more } from './extras.js';
+
 function gamesRoute(view) {
   let stop, gone = false;
   import('./games.js').then(m => { if (!gone) stop = m.games(view); })
@@ -18,6 +20,7 @@ export const routes = {
   assistant: { label:'Assistant', icon:'M4 5h16v11H9l-5 4z', render:assistant },
   tools:     { label:'Tools', icon:'M5 19C5 9 11 5 20 4c0 10-5 15-12 14M5 20l8-9', render:tools },
   learn:     { label:'Learn', icon:'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14', render:learn },
+  more: { hidden:true, render:more },
   games: { hidden:true, render:gamesRoute },
   profile:   { label:'Profile', icon:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-8 15-8 16 0', render:profile }
 };

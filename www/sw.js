@@ -1,6 +1,6 @@
-const CACHE = 'greenmind-v2';
+const CACHE = 'greenmind-v3';
 const FILES = ['./', 'index.html', 'css/tokens.css', 'css/app.css', 'vendor/three.module.min.js', 'manifest.webmanifest',
-  ...['app', 'router', 'store', 'config', 'views', 'tools', 'assistant', 'learn', 'splash3d', 'home3d', 'scene3d', 'weather', 'games'].map(n => `js/${n}.js`)];
+  ...['app', 'router', 'store', 'config', 'views', 'tools', 'assistant', 'learn', 'splash3d', 'home3d', 'scene3d', 'weather', 'games', 'extras', 'i18n'].map(n => `js/${n}.js`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))));
 // Network first so updates arrive; cache when offline. API calls are never cached.
